@@ -32,39 +32,30 @@ importers:
 
   apps/web:
     dependencies:
+      '@deessejs-blog/database':
+        specifier: workspace:*
+        version: link:../../packages/database
+      '@deessejs-blog/runtime':
+        specifier: workspace:*
+        version: link:../../packages/deessejs
       '@deessejs-blog/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@deessejs/drizzle-adapter':
-        specifier: ^2.0.0
-        version: 2.0.0(7ea99ce3862f5b5abb75901cdf25e415)
       '@deessejs/ui':
         specifier: ^0.4.0
         version: 0.4.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@orpc/server':
-        specifier: ^1.12.0
-        version: 1.17.0
-      better-auth:
-        specifier: ^1.7.25
-        version: 1.7.29(@prisma/client@5.22.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))(next@16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       deesse:
         specifier: ^1.0.0
         version: 1.0.0(@deessejs/ui@0.4.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@prisma/client@5.22.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))(next@16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       dotenv:
         specifier: ^16.6.1
         version: 16.6.1
-      drizzle-orm:
-        specifier: ^0.45.1
-        version: 0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10)
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3
       next:
         specifier: ^16.0.7
         version: 16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      postgres:
-        specifier: ^3.4.7
-        version: 3.4.10
       react:
         specifier: ^19.2.1
         version: 19.3.1
@@ -90,18 +81,71 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.3
         version: 19.3.0(@types/react@19.3.3)
-      auth:
-        specifier: 1.7.25
-        version: 1.7.25(@better-fetch/fetch@1.3.3)(@prisma/client@5.22.0)(better-call@1.4.6(zod@4.6.7))(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))(giget@3.3.1)(jose@6.2.18)(kysely@0.29.9)(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      drizzle-kit:
-        specifier: ^0.31.7
-        version: 0.31.11
       tailwindcss:
         specifier: ^4.1.17
         version: 4.3.5
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/database:
+    dependencies:
+      '@deessejs/drizzle-adapter':
+        specifier: ^2.0.0
+        version: 2.0.0(bcab3a165b44d068f08602500d83d3e3)
+      dotenv:
+        specifier: ^16.6.1
+        version: 16.6.1
+      drizzle-orm:
+        specifier: ^0.45.1
+        version: 0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10)
+      postgres:
+        specifier: ^3.4.7
+        version: 3.4.10
+    devDependencies:
+      '@types/node':
+        specifier: ^24.10.1
+        version: 24.19.4
+      auth:
+        specifier: 1.7.25
+        version: 1.7.25(@better-fetch/fetch@1.3.3)(@prisma/client@5.22.0)(better-call@1.4.6(zod@4.6.7))(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))(giget@3.3.1)(jose@6.2.18)(kysely@0.29.9)(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      deesse:
+        specifier: ^1.0.0
+        version: 1.0.0(@deessejs/ui@0.4.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@prisma/client@5.22.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))(next@16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      drizzle-kit:
+        specifier: ^0.31.7
+        version: 0.31.11
+      oxlint:
+        specifier: ^1.31.0
+        version: 1.95.0
       tsx:
         specifier: ^4.20.6
         version: 4.23.15
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/deessejs:
+    dependencies:
+      '@deessejs-blog/database':
+        specifier: workspace:*
+        version: link:../database
+      '@deessejs/drizzle-adapter':
+        specifier: ^2.0.0
+        version: 2.0.0(bcab3a165b44d068f08602500d83d3e3)
+      '@orpc/server':
+        specifier: ^1.12.0
+        version: 1.17.0
+      deesse:
+        specifier: ^1.0.0
+        version: 1.0.0(@deessejs/ui@0.4.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@prisma/client@5.22.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))(next@16.4.6(@babel/core@7.29.16)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.10.1
+        version: 24.19.4
+      oxlint:
+        specifier: ^1.31.0
+        version: 1.95.0
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -4386,7 +4430,7 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.0
 
-  '@deessejs/drizzle-adapter@2.0.0(7ea99ce3862f5b5abb75901cdf25e415)':
+  '@deessejs/drizzle-adapter@2.0.0(bcab3a165b44d068f08602500d83d3e3)':
     dependencies:
       '@better-auth/drizzle-adapter': 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.18)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(drizzle-orm@0.45.4(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@12.11.1)(kysely@0.29.9)(pg@8.23.1)(postgres@3.4.10))
       '@deessejs/errors': 1.4.0

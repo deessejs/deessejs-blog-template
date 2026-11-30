@@ -7,7 +7,10 @@
     "lint": "turbo lint",
     "format": "oxfmt --check .",
     "format:write": "oxfmt .",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "schema:generate": "pnpm --filter @deessejs-blog/database schema:generate",
+    "db:generate": "pnpm --filter @deessejs-blog/database db:generate",
+    "db:migrate": "pnpm --filter @deessejs-blog/database db:migrate"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

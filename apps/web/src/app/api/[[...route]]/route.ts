@@ -1,5 +1,5 @@
 import { toNextJsHandler } from "deesse/next"
-import { deesse } from "@deesse-config"
+import { deesse } from "@deessejs-blog/runtime"
 
 const handler = toNextJsHandler(deesse)
 

@@ -1,4 +1,4 @@
 import { createClient, deesseServer } from "deesse/react"
-import type { deesse } from "@deesse-config"
+import type { DeesseRuntime } from "@deessejs-blog/runtime"
 
-export const client = createClient({ server: deesseServer<typeof deesse>() })
+export const client = createClient({ server: deesseServer<DeesseRuntime>() })
