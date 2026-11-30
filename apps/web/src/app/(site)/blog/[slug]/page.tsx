@@ -2,20 +2,20 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { client } from "@/lib/deesse-client"
+import { getPublishedPostBySlug } from "@/lib/server-blog"
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const post = await client.api.blog.published.getBySlug({ slug }).catch(() => null)
+  const post = await getPublishedPostBySlug(slug).catch(() => null)
   return post ? { title: post.title, description: post.excerpt ?? undefined } : {}
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const post = await client.api.blog.published.getBySlug({ slug }).catch(() => null)
+  const post = await getPublishedPostBySlug(slug).catch(() => null)
   if (!post) notFound()
   return (
     <article className="mx-auto max-w-3xl px-5 py-12 sm:py-20">

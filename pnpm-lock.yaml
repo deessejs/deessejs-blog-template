@@ -35,6 +35,9 @@ importers:
       '@deessejs/ui':
         specifier: ^0.4.0
         version: 0.4.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@orpc/server':
+        specifier: ^1.17.0
+        version: 1.17.0
       '@workspace/database':
         specifier: workspace:*
         version: link:../../packages/database
@@ -90,6 +93,9 @@ importers:
       tailwindcss:
         specifier: ^4.1.17
         version: 4.3.5
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
