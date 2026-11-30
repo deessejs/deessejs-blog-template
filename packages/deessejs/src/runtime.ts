@@ -1,6 +1,6 @@
 import { os } from "@orpc/server"
 import { drizzleAdapter } from "@deessejs/drizzle-adapter"
-import { database } from "@deessejs-blog/database/client"
+import { database } from "@workspace/database/client"
 import { createDeesse } from "deesse"
 import { plugins } from "./plugins"
 

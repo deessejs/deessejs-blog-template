@@ -7,7 +7,7 @@
     "moduleResolution": "bundler",
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
-    "paths": { "@deessejs-blog/database/*": ["../database/src/*"] }
+    "paths": { "@workspace/database/*": ["../database/src/*"] }
   },
   "include": ["src/**/*.ts"]
 }

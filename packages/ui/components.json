@@ -12,10 +12,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@deessejs-blog/ui/components",
-    "utils": "@deessejs-blog/ui/lib/utils",
-    "ui": "@deessejs-blog/ui/components",
-    "lib": "@deessejs-blog/ui/lib",
-    "hooks": "@deessejs-blog/ui/hooks"
+    "components": "@workspace/ui/components",
+    "utils": "@workspace/ui/lib/utils",
+    "ui": "@workspace/ui/components",
+    "lib": "@workspace/ui/lib",
+    "hooks": "@workspace/ui/hooks"
   }
 }

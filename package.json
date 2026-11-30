@@ -2,15 +2,15 @@
   "name": "deessejs-blog-template",
   "private": true,
   "scripts": {
-    "dev": "turbo dev --filter=@deessejs-blog/web",
+    "dev": "turbo dev --filter=@workspace/web",
     "build": "turbo build",
     "lint": "turbo lint",
     "format": "oxfmt --check .",
     "format:write": "oxfmt .",
     "typecheck": "turbo typecheck",
-    "schema:generate": "pnpm --filter @deessejs-blog/database schema:generate",
-    "db:generate": "pnpm --filter @deessejs-blog/database db:generate",
-    "db:migrate": "pnpm --filter @deessejs-blog/database db:migrate"
+    "schema:generate": "pnpm --filter @workspace/database schema:generate",
+    "db:generate": "pnpm --filter @workspace/database db:generate",
+    "db:migrate": "pnpm --filter @workspace/database db:migrate"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

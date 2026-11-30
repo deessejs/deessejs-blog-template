@@ -1,5 +1,5 @@
 {
-  "name": "@deessejs-blog/web",
+  "name": "@workspace/web",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,10 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@deessejs-blog/database": "workspace:*",
-    "@deessejs-blog/runtime": "workspace:*",
-    "@deessejs-blog/ui": "workspace:*",
     "@deessejs/ui": "^0.4.0",
+    "@workspace/database": "workspace:*",
+    "@workspace/deessejs": "workspace:*",
+    "@workspace/ui": "workspace:*",
     "deesse": "^1.0.0",
     "dotenv": "^16.6.1",
     "gray-matter": "^4.0.3",

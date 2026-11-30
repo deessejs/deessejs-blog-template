@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@deessejs-blog/ui/components/button"
-import { Input } from "@deessejs-blog/ui/components/input"
+import { Button } from "@workspace/ui/components/button"
+import { Input } from "@workspace/ui/components/input"
 import { client } from "@/lib/deesse-client"
 
 export function AuthConsole() {

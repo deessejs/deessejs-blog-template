@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@deessejs-blog/ui/components/card"
+} from "@workspace/ui/components/card"
 import { AuthConsole } from "@/components/auth-console"
 
 export default function HomePage() {

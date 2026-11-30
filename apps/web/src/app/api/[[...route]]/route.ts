@@ -1,5 +1,5 @@
 import { toNextJsHandler } from "deesse/next"
-import { deesse } from "@deessejs-blog/runtime"
+import { deesse } from "@workspace/deessejs"
 
 const handler = toNextJsHandler(deesse)
 

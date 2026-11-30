@@ -55,7 +55,7 @@ The CLI prompts for a password. Keep the operator shell and database credentials
 - `pnpm db:generate`: generate a Drizzle migration
 - `pnpm db:migrate`: apply reviewed migrations explicitly
 
-Add shared shadcn components to `packages/ui`, for example: `pnpm --filter @deessejs-blog/ui exec shadcn add button`.
+Add shared shadcn components to `packages/ui`, for example: `pnpm --filter @workspace/ui exec shadcn add button`.
 
 ## Acceptance workflow
 

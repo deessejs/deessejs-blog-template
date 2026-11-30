@@ -1,5 +1,5 @@
 {
-  "name": "@deessejs-blog/database",
+  "name": "@workspace/database",
   "private": true,
   "type": "module",
   "exports": {

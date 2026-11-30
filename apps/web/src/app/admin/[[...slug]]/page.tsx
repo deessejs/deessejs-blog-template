@@ -1,5 +1,5 @@
 import { AdminPage } from "deesse/plugins/admin/next"
-import { deesse } from "@deessejs-blog/runtime"
+import { deesse } from "@workspace/deessejs"
 
 export default async function AdminRoute({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params
