@@ -40,9 +40,11 @@ pnpm exec auth create-admin --config ../deessejs/.deesse/tooling/auth.config.ts 
 
 The CLI prompts for a password. Keep the operator shell and database credentials restricted; the application does not expose admin creation publicly. Manage articles at `/admin/blog`.
 
-## Routes and safety
+## Routes, shell, and safety
 
-`/blog` and `/blog/[slug]` use the typed `client.api.blog.published` procedures through the mounted Deesse API. Drafts and unknown slugs resolve to not found. Markdown uses `react-markdown` with raw HTML disabled. Routes are dynamic until publish/unpublish can trigger verified revalidation.
+The public shell uses a single site name in `apps/web/src/lib/site.ts`, a server-rendered session-aware header, a Light/Dark/System theme menu, and a dedicated sign-in page. The authenticated `/home` route is server-protected. There is no sign-up route or public account creation; first-admin provisioning stays operator-only. `apps/web/src/app/globals.css` shares semantic light and dark tokens with the Admin plugin.
+
+`/blog` and `/blog/[slug]` use the typed `client.api.blog.published` procedures through the mounted Deesse API. Drafts and unknown slugs resolve to not found. Markdown uses `react-markdown` with raw HTML disabled. The public list requests at most 50 posts; the Blog API currently has no supported public pagination. Routes are dynamic until publish/unpublish can trigger verified revalidation.
 
 ## Commands
 
@@ -51,6 +53,7 @@ The CLI prompts for a password. Keep the operator shell and database credentials
 - `pnpm format`: Oxfmt check
 - `pnpm typecheck`: separate TypeScript `--noEmit` checks
 - `pnpm build`: Turbo production build
+- `pnpm --filter @workspace/web smoke`: check public sign-up rejection, login/admin routing, and public routes (requires a running app and `SMOKE_ADMIN_EMAIL` / `SMOKE_ADMIN_PASSWORD`)
 - `pnpm schema:generate`: generate Deesse and Better Auth schemas
 - `pnpm db:generate`: generate a Drizzle migration
 - `pnpm db:migrate`: apply reviewed migrations explicitly
