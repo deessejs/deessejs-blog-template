@@ -1,11 +1,11 @@
 import Link from "next/link"
-import { client } from "@/lib/deesse-client"
+import { getPublishedPosts } from "@/lib/server-blog"
 
 export const dynamic = "force-dynamic"
 const PAGE_SIZE = 50
 
 export default async function BlogPage() {
-  const posts = await client.api.blog.published.list({ limit: PAGE_SIZE })
+  const posts = await getPublishedPosts()
   return (
     <main className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
       <header className="max-w-2xl">
