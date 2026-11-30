@@ -1,0 +1,22 @@
+{
+  "name": "deessejs-blog-template",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev --filter=@deessejs-blog/web",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "format": "oxfmt --check .",
+    "format:write": "oxfmt .",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "oxfmt": "^0.21.0",
+    "oxlint": "^1.31.0",
+    "turbo": "^2.6.1",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@10.26.1"
+}

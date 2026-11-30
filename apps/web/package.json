@@ -1,0 +1,45 @@
+{
+  "name": "@deessejs-blog/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "oxlint src --deny-warnings",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+    "db:migrate": "drizzle-kit migrate --config drizzle.config.ts",
+    "schema:generate": "pnpm run deesse:schema && pnpm run auth:schema",
+    "auth:schema": "auth generate --config ./.deesse/tooling/auth.config.ts --adapter drizzle --dialect postgresql --output ./src/server/database/schema/auth.ts --yes",
+    "deesse:schema": "tsx ./node_modules/@deessejs/drizzle-adapter/dist/cli.js --plugins ./plugins.ts --auth-config-source ./deesse.config.ts --auth-config-output ./.deesse/tooling/auth.config.ts --auth-schema-placeholder-output ./src/server/database/schema/auth.ts --output ./src/server/database/schema/deesse.ts"
+  },
+  "dependencies": {
+    "@deessejs-blog/ui": "workspace:*",
+    "@deessejs/drizzle-adapter": "^2.0.0",
+    "@deessejs/ui": "^0.4.0",
+    "@orpc/server": "^1.12.0",
+    "better-auth": "^1.7.25",
+    "deesse": "^1.0.0",
+    "dotenv": "^16.6.1",
+    "drizzle-orm": "^0.45.1",
+    "gray-matter": "^4.0.3",
+    "next": "^16.0.7",
+    "postgres": "^3.4.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "auth": "1.7.25",
+    "drizzle-kit": "^0.31.7",
+    "tailwindcss": "^4.1.17",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
