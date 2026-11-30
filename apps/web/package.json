@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "oxlint src --deny-warnings",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke": "node ./scripts/smoke.mjs"
   },
   "dependencies": {
     "@deessejs/ui": "^0.4.0",
@@ -17,7 +18,9 @@
     "deesse": "^1.0.0",
     "dotenv": "^16.6.1",
     "gray-matter": "^4.0.3",
+    "lucide-react": "^0.468.0",
     "next": "^16.0.7",
+    "next-themes": "^0.4.6",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
     "react-markdown": "^10.1.0",
