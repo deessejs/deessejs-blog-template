@@ -9,3 +9,5 @@ apps/web/src/server/schema/*.generated.ts
 node_modules/
 
 **/tsconfig.tsbuildinfo
+
+packages/deessejs/.deesse/
