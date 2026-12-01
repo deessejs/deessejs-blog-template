@@ -27,7 +27,7 @@
     "@deessejs/drizzle-adapter": "^2.0.0",
     "@types/node": "^24.10.1",
     "auth": "1.7.25",
-    "deesse": "^1.0.0",
+    "deesse": "1.1.0",
     "drizzle-kit": "^0.31.7",
     "oxlint": "^1.31.0",
     "tsx": "^4.20.6",
