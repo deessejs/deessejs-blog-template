@@ -17,7 +17,7 @@
     "@workspace/database": "workspace:*",
     "@workspace/deessejs": "workspace:*",
     "@workspace/ui": "workspace:*",
-    "deesse": "^1.0.0",
+    "deesse": "1.1.0",
     "dotenv": "^16.6.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.468.0",

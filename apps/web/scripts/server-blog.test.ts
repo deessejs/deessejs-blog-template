@@ -1,48 +1,55 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { os } from "@orpc/server"
-import { getPublishedPosts } from "../src/lib/server-blog"
+import { getPublishedPostBySlug, getPublishedPosts } from "../src/lib/server-blog"
 
-const database = { marker: "test-database" }
-const serverRouter = os.router({
-  blog: os.router({
-    published: os.router({
-      list: os.handler((options) => {
-        const context = options.context as unknown as {
-          database: typeof database
-          user: null
-          session: null
-          request: Request
-        }
-        const input = options.input as { limit: number }
-        assert.equal(context.database, database)
-        assert.equal(context.user, null)
-        assert.equal(context.session, null)
-        assert.equal(context.request.url, "https://deesse-server-component.invalid/blog")
-        assert.equal(input.limit, 50)
-        return [{ id: "post-1", title: "Server call" }]
-      }),
-    }),
-  }),
-})
-const runtime = {
-  auth: { api: { getSession: async () => null } },
-  database,
-  api: { router: serverRouter },
-} as never
+const publishedPost = {
+  id: "post-1",
+  title: "Published story",
+  slug: "published-story",
+  excerpt: null,
+  content: "Story body",
+  publishedAt: new Date("2026-11-30T12:00:00.000Z"),
+}
 
-test("published RSC reads call the typed runtime router without loopback fetch", async () => {
-  const originalFetch = globalThis.fetch
-  globalThis.fetch = async (input) => {
-    throw new Error(`unexpected network fetch: ${String(input)}`)
-  }
-  try {
-    const posts = await getPublishedPosts(
-      new Headers({ "x-forwarded-host": "blog.example.test" }),
-      runtime,
-    )
-    assert.deepEqual(posts, [{ id: "post-1", title: "Server call" }])
-  } finally {
-    globalThis.fetch = originalFetch
-  }
+test("published Blog procedures receive the original request headers", async () => {
+  const requestHeaders = new Headers({
+    cookie: "better-auth.session_token=session-token",
+    "x-forwarded-host": "blog.example.test",
+  })
+  const calls: Array<{ procedure: string; input: unknown; headers: HeadersInit }> = []
+  const runtime = {
+    api: {
+      blog: {
+        published: {
+          list: async (options: { input: unknown; headers: HeadersInit }) => {
+            calls.push({ procedure: "list", ...options })
+            return [publishedPost]
+          },
+          getBySlug: async (options: { input: unknown; headers: HeadersInit }) => {
+            calls.push({ procedure: "getBySlug", ...options })
+            return (options.input as { slug: string }).slug === publishedPost.slug
+              ? publishedPost
+              : null
+          },
+        },
+      },
+    },
+  } as never
+
+  assert.deepEqual(await getPublishedPosts(requestHeaders, runtime), [publishedPost])
+  assert.equal(await getPublishedPostBySlug("draft-story", requestHeaders, runtime), null)
+  assert.equal(
+    await getPublishedPostBySlug("published-story", requestHeaders, runtime),
+    publishedPost,
+  )
+
+  assert.deepEqual(
+    calls.map(({ procedure, input }) => ({ procedure, input })),
+    [
+      { procedure: "list", input: { limit: 50 } },
+      { procedure: "getBySlug", input: { slug: "draft-story" } },
+      { procedure: "getBySlug", input: { slug: "published-story" } },
+    ],
+  )
+  for (const call of calls) assert.equal(call.headers, requestHeaders)
 })

@@ -44,7 +44,7 @@ The CLI prompts for a password. Keep the operator shell and database credentials
 
 The public shell uses a single site name in `apps/web/src/lib/site.ts`, a server-rendered session-aware header, a Light/Dark/System theme menu, and a dedicated sign-in page. The authenticated `/home` route is server-protected. There is no sign-up route or public account creation; first-admin provisioning stays operator-only. `apps/web/src/app/globals.css` shares semantic light and dark tokens with the Admin plugin.
 
-`/blog` and `/blog/[slug]` use the typed `client.api.blog.published` procedures through the mounted Deesse API. Drafts and unknown slugs resolve to not found. Markdown uses `react-markdown` with raw HTML disabled. The public list requests at most 50 posts; the Blog API currently has no supported public pagination. Routes are dynamic until publish/unpublish can trigger verified revalidation.
+`/blog` and `/blog/[slug]` are Next.js Server Components that call Deesse 1.1's typed server API directly through `deesse.api.blog.published`. Each call passes the incoming request headers so Better Auth resolves the request's session context. These public procedures return published articles only; drafts and unknown slugs resolve to not found. Browser auth and RPC continue to use `createClient()` through the mounted Deesse API. Markdown uses `react-markdown` with raw HTML disabled. The public list requests at most 50 posts. Routes are dynamic until publish/unpublish can trigger verified revalidation.
 
 ## Commands
 
