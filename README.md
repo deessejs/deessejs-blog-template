@@ -13,6 +13,8 @@ packages/ui/              Shared shadcn/ui components, styles, and config
 
 Dependency direction is `apps/web -> packages/deessejs -> packages/database`. The database schema generator loads the plugin registry from `packages/deessejs/src/plugins.ts`; it does not introduce a runtime dependency back to the runtime package.
 
+The App Router keeps the public site under `(frontend)` and Deesse's Admin and API endpoints under `(deesse)`. These route groups organize ownership without adding URL segments, so the public routes remain `/`, `/blog`, `/home`, and `/login`, while Deesse remains at `/admin` and `/api`.
+
 ## Setup
 
 Requirements: Node.js 24, pnpm 10, and PostgreSQL.
